@@ -8,7 +8,7 @@
 // @name:id            PikPak Enhancement Master
 // @name:ms            PikPak Enhancement Master
 // @namespace          https://github.com/digbug82/
-// @version            5.4.2
+// @version            5.4.3
 // @author             digbug82
 // @license            AGPL-3.0-or-later
 // @description        PikPak 网盘增强：集成 Aria2/Gopeed/ABDM/IDM 下载、下载加速、下载过滤、分享链接解析、文件/文件夹查重、批量重命名、资源清理、批量解压、PotPlayer 直达、M3U 导出、排序与搜索增强、TXT 磁链提取、云归档、数据迁移、目录树导出、以图搜图、视音频播放增强等。
@@ -42975,10 +42975,14 @@ if (S.trashMode) {
         for (const id of selectedIds) { if (S.itemMap.get(id)?.kind === 'drive#folder') { hasFolder = true; break; } }
         if(itms.prune && hasFolder) itms.prune.style.display = 'flex';
 
-        // 文件夹铺开：仅普通目录视图 + 恰选中 1 个非系统文件夹时显示
+        // 文件夹铺开：仅普通目录视图 + 选中项全部为非系统文件夹（可多选）时显示
         if (itms.flatten) {
-        const flattenItem = ctxSelectedCount === 1 ? S.itemMap.get(ctxSelectedIds[0]) : null;
-        itms.flatten.style.display = (flattenItem && flattenItem.kind === 'drive#folder' && !isSystemItem(flattenItem) && isNormalManagerDirView()) ? 'flex' : 'none';
+        let flattenOk = ctxSelectedCount > 0;
+        for (const id of ctxSelectedIds) {
+        const it = S.itemMap.get(id);
+        if (!it || it.kind !== 'drive#folder' || isSystemItem(it)) { flattenOk = false; break; }
+        }
+        itms.flatten.style.display = (flattenOk && isNormalManagerDirView()) ? 'flex' : 'none';
         }
 
         if(seps[3]) seps[3].style.display = 'block';
@@ -63242,18 +63246,30 @@ return !vc.trashMode && !vc.shareMode && !vc.shareParseMode && !vc.linkBookmarkM
 isRealHomeFolderId(String((S.path && S.path.length && S.path[S.path.length - 1] && S.path[S.path.length - 1].id) || 'root'));
 }
 
-// 将文件夹内所有层级的文件移动到其父目录（铺平），源文件夹清空后连同空子文件夹移入回收站
+// 将（一个或多个）选中文件夹内所有层级的文件移动到其父目录（铺平），
+// 源文件夹清空后连同空子文件夹移入回收站；无需确认，重名自动跳过
 async function flattenFolder() {
 ensureItemMap();
 // 桌面选中 / 移动端长按上下文两种来源都要覆盖
 let targetIds = getOperationTargetIds();
 if (targetIds.length === 0) targetIds = getContextMenuTargetIds();
-if (targetIds.length !== 1) {
-showToast('文件夹铺开一次只能操作一个文件夹', 'warning');
+const folderItems = [];
+const seenFolderIds = new Set();
+targetIds.forEach(id => {
+if (seenFolderIds.has(id)) return;
+const it = S.itemMap.get(id);
+if (it && it.kind === 'drive#folder' && !isSystemItem(it)) {
+seenFolderIds.add(id);
+folderItems.push(it);
+}
+});
+if (folderItems.length === 0) return;
+
+const busyFolder = folderItems.find(f => isPathBusy(f.id));
+if (busyFolder) {
+showAlert(L.msg_op_blocked_moving);
 return;
 }
-const folderItem = S.itemMap.get(targetIds[0]);
-if (!folderItem || folderItem.kind !== 'drive#folder' || isSystemItem(folderItem)) return;
 
 const startViewContext = captureManagerViewContext();
 const startModeSnapshot = getVirtualResultModeSnapshot();
@@ -63263,28 +63279,27 @@ const parentPid = startPathId === 'root' ? 'root' : startPathId;
 const parentName = (S.path && S.path.length && S.path[S.path.length - 1].name) || '';
 const parentDisplayName = parentName || (startPathId === 'root' ? '根目录' : startPathId);
 
-if (isPathBusy(folderItem.id)) {
-showAlert(L.msg_op_blocked_moving);
-return;
-}
-
-// 递归扫描收集全部文件；失败 / 中断 / 超时则不做任何移动
+// 递归扫描收集全部文件（多根一次扫完，按顶层文件夹归组）；失败 / 中断 / 超时则不做任何移动
 const scanController = new AbortController();
 const signal = scanController.signal;
-const scannedFiles = [];
-const subFolderIds = new Set();
+const filesByFolder = new Map(); // 顶层文件夹 id -> 文件列表
 let scanBroken = false;
-const scanBar = FloatBarManager.create(`正在扫描『${folderItem.name}』…`);
+const scanBar = FloatBarManager.create(`正在扫描 ${folderItems.length} 个文件夹…`);
 // 硬超时：引擎的 GLOBAL_INDEX_STALE_RESULT 重试无次数上限，必须能从外部打断
-const scanDeadline = setTimeout(() => scanController.abort(), 120000);
+const scanDeadline = setTimeout(() => scanController.abort(), Math.min(600000, 120000 + (folderItems.length - 1) * 30000));
 try {
-const stats = await coreRecursiveEngine([{ id: folderItem.id, name: folderItem.name, depth: 0, retryCount: 0 }], {
+const roots = folderItems.map(f => ({ id: f.id, name: f.name, depth: 0, retryCount: 0, lineage: [{ id: f.id, name: f.name }] }));
+const stats = await coreRecursiveEngine(roots, {
 signal,
 preferFresh: true,
 maxRetries: 20,
-onFile: (file) => scannedFiles.push(file),
-onFolder: (folder) => { if (folder && folder.id && folder.id !== folderItem.id) subFolderIds.add(folder.id); },
-onProgress: (st) => scanBar.update(`正在扫描『${folderItem.name}』… ${st.files || 0} 个文件`)
+onFile: (file, folder) => {
+const topId = (folder && folder.lineage && folder.lineage[0] && folder.lineage[0].id) || (folder && folder.id) || '';
+if (!topId) return;
+if (!filesByFolder.has(topId)) filesByFolder.set(topId, []);
+filesByFolder.get(topId).push(file);
+},
+onProgress: (st) => scanBar.update(`正在扫描 ${folderItems.length} 个文件夹… ${st.files || 0} 个文件`)
 });
 if (stats && stats.failedFolders > 0) scanBroken = true;
 } catch (e) {
@@ -63294,37 +63309,16 @@ clearTimeout(scanDeadline);
 scanBar.destroy();
 }
 if (signal.aborted) {
-showToast(`扫描『${folderItem.name}』超时，已取消铺开`, 'warning');
+showToast('扫描超时，已取消铺开', 'warning');
 return;
 }
 if (scanBroken) {
-showToast(`扫描『${folderItem.name}』失败，已取消铺开`, 'error');
+showToast('扫描文件夹失败，已取消铺开', 'error');
 return;
 }
 if (!isManagerViewContextCurrent(startViewContext)) return;
 
-// 文件夹内没有文件（只有空子文件夹 / 纯空文件夹）→ 确认后整棵移入回收站
-if (scannedFiles.length === 0) {
-const emptyMsg = subFolderIds.size > 0
-? `『${folderItem.name}』内没有文件，是否将其及 ${subFolderIds.size} 个空子文件夹移入回收站？`
-: `『${folderItem.name}』是空文件夹，是否移入回收站？`;
-if (!await showConfirm(emptyMsg)) return;
-await executeBatchDelete([folderItem.id], {
-silent: true,
-forceRefresh: false,
-hardDelete: false,
-explicitItems: [folderItem],
-originPathId: startPathId,
-originPathDepth: startPathDepth,
-originRecentMode: false,
-originStarredMode: false,
-originModeSnapshot: startModeSnapshot,
-originViewContext: startViewContext
-});
-return;
-}
-
-// 重名预检：上级目录已有条目 + 扫描集内部互相同名（保留首个）
+// 重名预检：上级目录已有条目 + 本批内部互相同名（保留首个）
 let parentEntries = [];
 try {
 parentEntries = await apiList(parentPid === 'root' ? '' : parentPid, 1000, null, null, false, false) || [];
@@ -63337,7 +63331,8 @@ const occupiedNames = new Set(parentEntries.map(f => String(f.name || '')));
 const seenNames = new Set();
 const toMove = [];
 const skipped = [];
-scannedFiles.forEach(file => {
+folderItems.forEach(folder => {
+(filesByFolder.get(folder.id) || []).forEach(file => {
 const nm = String(file.name || '');
 if (occupiedNames.has(nm) || seenNames.has(nm)) {
 skipped.push(file);
@@ -63346,48 +63341,61 @@ return;
 seenNames.add(nm);
 toMove.push(file);
 });
-if (toMove.length === 0) {
-showToast(`『${folderItem.name}』内的文件都与上级目录重名，未移动任何文件`, 'warning');
-return;
+});
+
+// 无需确认：直接移动（'__VIRTUAL__' 表示多源聚合，各文件真实来源目录在其元数据里）
+if (toMove.length > 0) {
+await executeFileTransfer(toMove, 'move', '__VIRTUAL__', parentPid, parentDisplayName);
 }
 
-const confirmMsg = `将 ${toMove.length} 个文件从『${folderItem.name}』及其 ${subFolderIds.size} 个子文件夹移动到上级目录『${parentDisplayName}』。完成后若『${folderItem.name}』内已无文件，将连同空子文件夹移入回收站。上级目录已有同名文件将被跳过。`;
-if (!await showConfirm(confirmMsg)) return;
-
-await executeFileTransfer(toMove, 'move', folderItem.id, parentPid, parentDisplayName);
-
-// 复扫源文件夹：仅当已无任何文件时才整棵移入回收站；有残留则保留。
+// 复扫有文件经过的源文件夹：仅当已无任何文件时才整棵移入回收站；有残留则保留。
 // 先等移动后的目录校验（scheduleRealFolderRevalidation / markDirty）结算，再强刷，
 // 避免复扫与索引 revision bump 相撞陷入 GLOBAL_INDEX_STALE_RESULT 无限重试
+const foldersToCheck = folderItems.filter(f => (filesByFolder.get(f.id) || []).length > 0);
+const remainingByFolder = new Map();
+foldersToCheck.forEach(f => remainingByFolder.set(f.id, 0));
+if (foldersToCheck.length > 0) {
 await sleep(1500);
 const rescanController = new AbortController();
-const rescanDeadline = setTimeout(() => rescanController.abort(), 60000);
-const rescanBar = FloatBarManager.create(`正在检查『${folderItem.name}』残留文件…`);
-let remainingFiles = 0;
+const rescanDeadline = setTimeout(() => rescanController.abort(), Math.min(300000, 60000 + (foldersToCheck.length - 1) * 30000));
+const rescanBar = FloatBarManager.create(`正在检查 ${foldersToCheck.length} 个文件夹残留文件…`);
 try {
-await coreRecursiveEngine([{ id: folderItem.id, name: folderItem.name, depth: 0, retryCount: 0 }], {
+const roots = foldersToCheck.map(f => ({ id: f.id, name: f.name, depth: 0, retryCount: 0, lineage: [{ id: f.id, name: f.name }] }));
+await coreRecursiveEngine(roots, {
 signal: rescanController.signal,
 preferFresh: true,
 maxRetries: 20,
-onFile: () => { remainingFiles++; }
+onFile: (file, folder) => {
+const topId = (folder && folder.lineage && folder.lineage[0] && folder.lineage[0].id) || (folder && folder.id) || '';
+remainingByFolder.set(topId, (remainingByFolder.get(topId) || 0) + 1);
+}
 });
 } catch (e) {
-remainingFiles = -1;
+foldersToCheck.forEach(f => remainingByFolder.set(f.id, -1));
 } finally {
 clearTimeout(rescanDeadline);
 rescanBar.destroy();
 }
 // 超时 / 复扫失败一律按「有残留」处理：保留源文件夹，不移动回收站
 if (rescanController.signal.aborted) {
-showToast(`检查『${folderItem.name}』残留超时，已保留该文件夹`, 'warning');
-remainingFiles = -1;
+foldersToCheck.forEach(f => remainingByFolder.set(f.id, -1));
+showToast('检查残留文件超时，相关文件夹已保留', 'warning');
 }
-if (remainingFiles === 0) {
-await executeBatchDelete([folderItem.id], {
+}
+
+// 汇总回收：扫描时就没有文件的文件夹 + 复扫后确认已空的文件夹
+const toRecycle = [];
+folderItems.forEach(folder => {
+const scannedCount = (filesByFolder.get(folder.id) || []).length;
+const remaining = scannedCount > 0 ? (remainingByFolder.has(folder.id) ? remainingByFolder.get(folder.id) : -1) : 0;
+if (remaining === 0) toRecycle.push(folder);
+});
+if (toRecycle.length > 0) {
+await executeBatchDelete(toRecycle.map(f => f.id), {
 silent: true,
 forceRefresh: false,
 hardDelete: false,
-explicitItems: [folderItem],
+explicitItems: toRecycle,
 originPathId: startPathId,
 originPathDepth: startPathDepth,
 originRecentMode: false,
@@ -63397,11 +63405,13 @@ originViewContext: startViewContext
 });
 }
 
-if (skipped.length > 0 || remainingFiles > 0) {
+const residualFolders = folderItems.length - toRecycle.length;
+if (skipped.length > 0 || residualFolders > 0 || toRecycle.length > 0) {
 const bits = [];
 if (skipped.length > 0) bits.push(`跳过重名 ${skipped.length} 个（${skipped.slice(0, 3).map(f => f.name).join('、')}）`);
-if (remainingFiles > 0) bits.push(`${remainingFiles} 个文件仍在原文件夹内`);
-showToast(`文件夹铺开完成：${bits.join('；')}`, 'warning');
+if (toRecycle.length > 0) bits.push(`${toRecycle.length} 个文件夹已移入回收站`);
+if (residualFolders > 0) bits.push(`${residualFolders} 个文件夹仍有文件，已保留`);
+showToast(`文件夹铺开完成：${bits.join('；')}`, skipped.length > 0 || residualFolders > 0 ? 'warning' : 'success');
 }
 }
 
