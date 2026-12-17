@@ -8,7 +8,7 @@
 // @name:id            PikPak Enhancement Master
 // @name:ms            PikPak Enhancement Master
 // @namespace          https://github.com/digbug82/
-// @version            5.4.0
+// @version            5.4.1
 // @author             digbug82
 // @license            AGPL-3.0-or-later
 // @description        PikPak 网盘增强：集成 Aria2/Gopeed/ABDM/IDM 下载、下载加速、下载过滤、分享链接解析、文件/文件夹查重、批量重命名、资源清理、批量解压、PotPlayer 直达、M3U 导出、排序与搜索增强、TXT 磁链提取、云归档、数据迁移、目录树导出、以图搜图、视音频播放增强等。
@@ -53988,10 +53988,22 @@ return new TextDecoder('utf-8').decode(body);
 const fetchOnlineSubText = async (url, ext = 'srt') => {
 if (!ONLINE_SUB_FILE_HOST_RE.test(url)) return '';
 let buffer;
-try { buffer = await pkOnlineSubFetch(url, 'arraybuffer', 20000); } catch (e) { return ''; }
+try {
+buffer = await pkOnlineSubFetch(url, 'arraybuffer', 20000);
+} catch (e) {
+// 字幕猫 / CDN 的 TLS 连接常间歇性重置，首次失败后延时重试一次
+await sleep(800);
+try {
+buffer = await pkOnlineSubFetch(url, 'arraybuffer', 20000);
+} catch (e2) {
+console.warn('[OnlineSub] 字幕下载失败：', url, (e2 && (e2.message || e2)) || e2);
+return '';
+}
+}
 const text = decodeOnlineSubBuffer(buffer);
 // ASS/SSA 没有时间轴箭头，以 Dialogue 行为准
 const valid = (ext === 'ass' || ext === 'ssa') ? /^\s*Dialogue\s*:/im.test(text) : text.includes('-->');
+if (!valid) console.warn('[OnlineSub] 字幕内容校验未通过（未识别到时间轴）：', url);
 return valid ? text : '';
 };
 
@@ -54036,7 +54048,10 @@ return videoDur > 0 && c.durationSec > 0 && Math.abs(c.durationSec - videoDur) /
 const mountSubtitleText = (text, displayName, ext = 'srt') => {
 const vttText = (ext === 'ass' || ext === 'ssa') ? convertAssToVtt(text) : convertSrtToVtt(text);
 const cues = parseSubtitleCues(vttText);
-if (cues.length === 0) return 0;
+if (cues.length === 0) {
+console.warn(`[OnlineSub] 字幕解析得到 0 条 cue：${displayName}，源文本开头：${String(text || '').slice(0, 80).replace(/\n/g, ' ')}`);
+return 0;
+}
 
 subState.rawCues = cues;
 subState.name = displayName;
@@ -54057,7 +54072,10 @@ return targetTrack.cues.length;
 const loadOnlineSubCandidate = async (cand) => {
 if (cand.source === 'cat') {
 const picked = await resolveSubtitleCatOnlineSubUrl(cand.detailUrl);
-if (!picked) return null;
+if (!picked) {
+console.warn('[OnlineSub] 字幕猫详情页解析失败（版式变更或页面加载失败）：', cand.detailUrl);
+return null;
+}
 const extMatch = picked.url.match(/\.(\w+)(\?|$)/);
 const ext = extMatch ? extMatch[1].toLowerCase() : 'srt';
 const text = await fetchOnlineSubText(picked.url, ext);
