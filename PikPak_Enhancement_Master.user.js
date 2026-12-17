@@ -8,7 +8,7 @@
 // @name:id            PikPak Enhancement Master
 // @name:ms            PikPak Enhancement Master
 // @namespace          https://github.com/digbug82/
-// @version            5.3.0
+// @version            5.4.0
 // @author             digbug82
 // @license            AGPL-3.0-or-later
 // @description        PikPak 网盘增强：集成 Aria2/Gopeed/ABDM/IDM 下载、下载加速、下载过滤、分享链接解析、文件/文件夹查重、批量重命名、资源清理、批量解压、PotPlayer 直达、M3U 导出、排序与搜索增强、TXT 磁链提取、云归档、数据迁移、目录树导出、以图搜图、视音频播放增强等。
@@ -15295,6 +15295,7 @@ rename: `<svg width="16" height="16" viewBox="0 0 1024 1024" fill="currentColor"
 renameBulk: `<svg width="16" height="16" viewBox="0 0 1024 1024" fill="currentColor" version="1.1" style="transform: scale(1.2);"><path d="M882.88 280.64l42.88-45.76a13.76 13.76 0 0 0 0-19.2L829.12 128a13.12 13.12 0 0 0-18.88 0L768 173.12zM739.84 202.56l-218.88 234.88a17.28 17.28 0 0 0-3.52 8.64L512 547.84a13.44 13.44 0 0 0 15.04 14.08l102.08-12.48a13.76 13.76 0 0 0 7.68-5.44l218.88-233.6z" fill="currentColor"></path><path d="M864 381.12a24 24 0 0 0-24 24v317.76H304.96V189.12h317.76a24 24 0 0 0 0-48H296.96A40 40 0 0 0 256 181.12v82.56H174.72a40 40 0 0 0-40 40v549.44a40 40 0 0 0 40 40h549.44a40 40 0 0 0 40-40v-75.84a20.8 20.8 0 0 0 0-6.4h83.84a40.32 40.32 0 0 0 40-40V405.12a24.32 24.32 0 0 0-24-24z m-147.84 396.16v67.84H182.72V311.68H256v419.2a40 40 0 0 0 40 40h421.44a20.8 20.8 0 0 0-1.28 6.4z" fill="currentColor" stroke="currentColor" stroke-width="35"></path></svg>`,
 blAdd: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
 blRem: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>`,
+flatten: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 4 20 20 20 20 14"/><polyline points="8 8 12 4 16 8"/><line x1="12" y1="4" x2="12" y2="14"/></svg>`,
 share: CONF.icons.share,
 copyLink: `<svg width="16" height="16" viewBox="0 0 1024 1024"><path d="M232.6 1023.8c-61.2 0-118.6-23.7-161.6-66.6l-4.2-4.2c-89.1-89.1-89.1-234.1 0-323.2l181.1-181.1c3.5 25.4 9.6 50.4 18.1 74.6l-152.8 152.8c-63.5 63.5-63.5 166.9 0 230.5l4.3 4.3c30.7 30.7 71.6 47.6 115.2 47.6s84.5-16.9 115.3-47.7l228.9-228.9c63.5-63.5 63.5-166.9 0-230.5l-4.3-4.2c-2.1-2.1-4.2-4.1-6.4-6l46.4-46.4c2.2 2 4.3 4 6.4 6.1l4.3 4.2c89.1 89.1 89.1 234.1 0 323.2l-228.9 228.9c-43 42.9-100.4 66.6-161.6 66.6zM411.5 629.3c-2.2-2-4.3-4.1-6.4-6.1l-4.2-4.2c-43.1-43.1-66.8-100.5-66.8-161.6 0-61.1 23.7-118.5 66.8-161.6l228.9-228.9c43.1-43.1 100.5-66.8 161.6-66.8 61.3 0 118.7 23.7 161.6 66.6l4.2 4.2c89 89.1 89 234.1 0 323.2l-181.1 181.1c-3.5-25.4-9.6-50.5-18.1-74.6l152.8-152.8c63.5-63.5 63.5-166.9 0-230.5l-4.3-4.3c-30.7-30.7-71.6-47.6-115.2-47.6s-84.5 16.9-115.2 47.7l-228.9 228.9c-30.7 30.7-47.7 71.7-47.7 115.3 0 43.6 16.9 84.5 47.7 115.2l4.2 4.2c2 2 4.2 4.1 6.4 6.1l-46.4 46.4z" fill="currentColor"></path></svg>`,
 copyName: `<svg width="16" height="16" viewBox="0 0 1024 1024" fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" style="transform: scale(1.22); vertical-align: -3px;"><path d="M852.411679 250.1876a85.155752 85.155752 0 0 0-84.942863-78.811649h-340.623009v85.155753h340.623009v340.623009h85.155752v-340.623009l-0.212889-6.386682zM171.37855 767.466217v-340.623009a85.155752 85.155752 0 0 1 85.155752-85.155752h287.400664l138.378098 138.378097v287.400664a85.155752 85.155752 0 0 1-85.155752 85.155753h-340.62301a85.155752 85.155752 0 0 1-85.155752-85.155753z m425.778762-252.146182l-88.476827-88.476827H256.534302v340.623009h340.62301v-252.146182z"></path></svg>`,
@@ -15671,6 +15672,7 @@ ${CONF.icons.invert}
 <div class="pk-ctx-item" id="ctx-copy">${ctxIcons.copy} ${L.ctx_copy}</div>
 <div class="pk-ctx-item" id="ctx-rename">${ctxIcons.rename} ${L.ctx_rename}</div>
 <div class="pk-ctx-item" id="ctx-prune">${CONF.icons.prune} ${L.btn_prune}</div>
+<div class="pk-ctx-item" id="ctx-flatten" style="display:none;">${ctxIcons.flatten} 文件夹铺开</div>
 <div class="pk-ctx-sep" id="sep-4"></div>
 
 
@@ -42537,6 +42539,7 @@ cut: UI.ctx.querySelector('#ctx-cut'),
 copy: UI.ctx.querySelector('#ctx-copy'),
 rename: UI.ctx.querySelector('#ctx-rename'),
 prune: UI.ctx.querySelector('#ctx-prune'),
+flatten: UI.ctx.querySelector('#ctx-flatten'),
 addBl: UI.ctx.querySelector('#ctx-add-bl'),
 del: UI.ctx.querySelector('#ctx-del'),
 restore: UI.ctx.querySelector('#ctx-restore'),
@@ -42971,6 +42974,12 @@ if (S.trashMode) {
         const selectedIds = ctxSelectedIds;
         for (const id of selectedIds) { if (S.itemMap.get(id)?.kind === 'drive#folder') { hasFolder = true; break; } }
         if(itms.prune && hasFolder) itms.prune.style.display = 'flex';
+
+        // 文件夹铺开：仅普通目录视图 + 恰选中 1 个非系统文件夹时显示
+        if (itms.flatten) {
+        const flattenItem = ctxSelectedCount === 1 ? S.itemMap.get(ctxSelectedIds[0]) : null;
+        itms.flatten.style.display = (flattenItem && flattenItem.kind === 'drive#folder' && !isSystemItem(flattenItem) && isNormalManagerDirView()) ? 'flex' : 'none';
+        }
 
         if(seps[3]) seps[3].style.display = 'block';
     }
@@ -49552,15 +49561,18 @@ v._pkPendingIntroSkip = 0;
 v._pkIntroSkipApplied = false;
 Array.from(v.querySelectorAll('track')).forEach(t => t.remove());
 
-if (subState.blobUrl) {
-URL.revokeObjectURL(subState.blobUrl);
-subState.blobUrl = null;
-}
 subState.hasSub = false;
 subState.track = null;
+subState.rawCues = [];
+subState.name = '';
+subState.autoOffset = 0;
+subState.manualOffset = 0;
+subState.autoOffsetDone = false;
 
 const subNameLabel = d.querySelector('#pk_sub_name');
 if (subNameLabel) subNameLabel.textContent = L.str_no_sub;
+const subTimeVal = d.querySelector('#pk_sub_time_val');
+if (subTimeVal) subTimeVal.textContent = `0.0 ${L.unit_sec}`;
 
 v.src = "";
 v.load();
@@ -53324,10 +53336,13 @@ const subState = {
 hasSub: false,
 size: 24,
 pos: 10,
-offset: 0,
 bgOpacity: 0.6,
 track: null,
-blobUrl: null
+rawCues: [],
+name: '',
+autoOffset: 0,
+manualOffset: 0,
+autoOffsetDone: false
 };
 
 const createFreshSubtitleTrack = () => {
@@ -53353,6 +53368,163 @@ subState.track = targetTrack;
 return targetTrack;
 };
 
+// 统一入口：VTT 文本 → [start, end, text] 原始时间轴（秒，未经偏移）
+// 采用严格规则：丢弃 end ≤ start 的 cue；逐行去 <标签>，去后为空的行丢弃
+const parseSubtitleCues = (vttText) => {
+const lines = String(vttText || '').split('\n');
+const timeReg = /(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[.,](\d{3})/;
+const cues = [];
+let cueStart = null, cueEnd = null, cueText = [];
+
+const flush = () => {
+if (cueStart !== null && cueText.length > 0 && cueEnd > cueStart) cues.push([cueStart, cueEnd, cueText.join('\n')]);
+cueText = [];
+};
+
+lines.forEach(line => {
+const match = line.match(timeReg);
+if (match) {
+flush();
+cueStart = parseInt(match[1])*3600 + parseInt(match[2])*60 + parseInt(match[3]) + parseInt(match[4])/1000;
+cueEnd = parseInt(match[5])*3600 + parseInt(match[6])*60 + parseInt(match[7]) + parseInt(match[8])/1000;
+} else {
+const clean = line.trim().replace(/<[^>]+>/g, '').trim();
+if (clean && cueStart !== null && !clean.startsWith('WEBVTT') && !/^\d+$/.test(clean)) cueText.push(clean);
+}
+});
+flush();
+cues.sort((a, b) => a[0] - b[0]);
+return cues;
+};
+
+const showSubtitleText = (text) => {
+const txtEl = d.querySelector('#pk_sub_text');
+if (!txtEl) return;
+if (text) {
+if (txtEl.textContent !== text || txtEl.style.display !== 'block') {
+txtEl.textContent = text;
+txtEl.style.display = 'block';
+}
+} else if (txtEl.style.display !== 'none' || txtEl.textContent) {
+txtEl.textContent = '';
+txtEl.style.display = 'none';
+}
+};
+
+const getSubCompositeOffset = () => (Number(subState.autoOffset) || 0) + (Number(subState.manualOffset) || 0);
+
+// 自检式字幕跟随：不依赖 TextTrack 生命周期。
+// cuechange 仍是主路径（帧级精度）；本函数在 seek / 重载 / 播放事件上兜底，
+// 轨道失效则重挂（限 1 次/秒），并按时间轴直接校正显示文本。
+let lastSubRemountAt = 0;
+const syncSubtitleToVideo = () => {
+if (!subState.rawCues || subState.rawCues.length === 0) return;
+const track = subState.track;
+let trackValid = !!(track && track.mode === 'hidden' && v.textTracks);
+if (trackValid) {
+let inList = false;
+for (let i = 0; i < v.textTracks.length; i++) {
+if (v.textTracks[i] === track) { inList = true; break; }
+}
+trackValid = inList && !(track.cues && track.cues.length === 0);
+}
+if (!trackValid) {
+const now = Date.now();
+if (now - lastSubRemountAt < 1000) return;
+lastSubRemountAt = now;
+console.warn(`[SubSync] 字幕轨道失效，已重挂：track=${track ? '存在' : '缺失'} mode=${track && track.mode !== undefined ? track.mode : '-'} cues=${track && track.cues ? track.cues.length : '-'}/${subState.rawCues.length} currentTime=${Number(v.currentTime || 0).toFixed(2)} offset=${getSubCompositeOffset().toFixed(1)}s`);
+mountSubtitleCues();
+return;
+}
+
+const t = Number(v.currentTime || 0) - getSubCompositeOffset();
+const cues = subState.rawCues;
+let lo = 0, hi = cues.length - 1, found = -1;
+while (lo <= hi) {
+const mid = (lo + hi) >> 1;
+if (t < cues[mid][0]) hi = mid - 1;
+else if (t >= cues[mid][1]) lo = mid + 1;
+else { found = mid; break; }
+}
+if (found >= 0) {
+// 与 cuechange 取 activeCues 末条的语义一致：重叠 cue 取开始时间最靠后的
+while (found + 1 < cues.length && t >= cues[found + 1][0] && t < cues[found + 1][1]) found++;
+}
+showSubtitleText(found >= 0 ? cues[found][2] : '');
+};
+
+// 挂载：按「原始时间 + autoOffset + manualOffset」重建 cue 轨道，并同步面板。
+// isNew = true 表示挂载新字幕（勾选字幕开关）；偏移重挂 / 自检重挂不改变开关状态
+const mountSubtitleCues = (isNew = false) => {
+if (!subState.rawCues || subState.rawCues.length === 0) {
+const timeVal0 = d.querySelector('#pk_sub_time_val');
+if (timeVal0) timeVal0.textContent = getSubCompositeOffset().toFixed(1) + ' ' + L.unit_sec;
+return null;
+}
+const targetTrack = createFreshSubtitleTrack();
+const offset = getSubCompositeOffset();
+subState.rawCues.forEach(([start, end, text]) => {
+try { targetTrack.addCue(new VTTCue(start + offset, end + offset, text)); } catch (e) {}
+});
+targetTrack.oncuechange = () => {
+const active = targetTrack.activeCues;
+showSubtitleText(active && active.length > 0 ? active[active.length - 1].text : '');
+};
+subState.track = targetTrack;
+subState.hasSub = true;
+subState.track.mode = 'hidden';
+
+const toggle = d.querySelector('#pk_sub_toggle');
+if (toggle && isNew) toggle.checked = true;
+const nameLabel = d.querySelector('#pk_sub_name');
+if (nameLabel) nameLabel.textContent = subState.name || '';
+const timeVal = d.querySelector('#pk_sub_time_val');
+if (timeVal) timeVal.textContent = getSubCompositeOffset().toFixed(1) + ' ' + L.unit_sec;
+updateSubStyle();
+syncSubtitleToVideo();
+return targetTrack;
+};
+
+// 偏移自动校准：末句对齐片尾（autoOffset = 视频时长 − 最后一条 cue 的结束时间）。
+// 保护条件：时长有效；0.5s 死区；上限 min(90s, 时长×10%)；该「视频+字幕」组合未被撤销过。
+// 同一次播放内的重挂沿用已算好的值，不重算、不覆盖手动微调。
+const subAutoCalibrationUndone = new Set();
+const getSubCalibrationKey = () => {
+let videoKey = '';
+try { videoKey = String(getPhysicalId(item) || ''); } catch (e) {}
+return videoKey + '|' + String(subState.name || '');
+};
+const maybeAutoCalibrateSubtitleOffset = () => {
+if (isPlayerDestroyed || !subState.rawCues || subState.rawCues.length === 0 || subState.autoOffsetDone) return;
+const dur = Number(v.duration);
+if (!Number.isFinite(dur) || dur <= 0) return;
+subState.autoOffsetDone = true;
+const subEnd = subState.rawCues[subState.rawCues.length - 1][1];
+const rawOffset = dur - subEnd;
+const cap = Math.min(90, dur * 0.1);
+if ((rawOffset < 0.5 && rawOffset > -0.5) || Math.abs(rawOffset) > cap) return;
+const undoKey = getSubCalibrationKey();
+if (subAutoCalibrationUndone.has(undoKey)) return;
+subState.autoOffset = Math.round(rawOffset * 10) / 10;
+mountSubtitleCues();
+showPlayerNotice(`已按视频时长自动校对字幕：${subState.autoOffset > 0 ? '+' : ''}${subState.autoOffset.toFixed(1)}s（点此撤销）`, 8000, () => {
+subState.autoOffset = 0;
+subAutoCalibrationUndone.add(undoKey);
+mountSubtitleCues();
+});
+};
+
+v.addEventListener('loadedmetadata', () => {
+syncSubtitleToVideo();
+maybeAutoCalibrateSubtitleOffset();
+});
+v.addEventListener('durationchange', () => {
+maybeAutoCalibrateSubtitleOffset();
+});
+v.addEventListener('seeked', () => syncSubtitleToVideo());
+v.addEventListener('playing', () => syncSubtitleToVideo());
+v.addEventListener('timeupdate', () => syncSubtitleToVideo());
+
 const processSubtitleFile = (file) => {
 if (!file) return;
 const ext = file.name.split('.').pop().toLowerCase();
@@ -53374,8 +53546,6 @@ break;
 } catch (e) { if(enc === 'shift_jis') text = new TextDecoder('utf-8').decode(buffer); }
 }
 
-if (subState.blobUrl) URL.revokeObjectURL(subState.blobUrl);
-
 let vttText = "";
 if (ext === 'ass' || ext === 'ssa') {
 vttText = convertAssToVtt(text);
@@ -53383,52 +53553,13 @@ vttText = convertAssToVtt(text);
 vttText = convertSrtToVtt(text);
 }
 
-const blob = new Blob([vttText], { type: 'text/vtt' });
-subState.blobUrl = URL.createObjectURL(blob);
-
-const targetTrack = createFreshSubtitleTrack();
-targetTrack.oncuechange = () => {
-const cues = targetTrack.activeCues;
-const txtEl = d.querySelector('#pk_sub_text');
-if (cues && cues.length > 0 && txtEl) {
-const text = cues[cues.length - 1].text;
-txtEl.innerHTML = text.replace(/<[^>]+>/g, '').replace(/\n/g, '<br>');
-txtEl.style.display = 'block';
-} else if (txtEl) {
-txtEl.style.display = 'none';
-}
-};
-
-const vttLines = vttText.split('\n');
-let cueStart = null, cueEnd = null, cueText = [];
-const timeReg = /(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[.,](\d{3})/;
-
-while (targetTrack.cues && targetTrack.cues.length > 0) targetTrack.removeCue(targetTrack.cues[0]);
-
-vttLines.forEach(line => {
-const match = line.match(timeReg);
-if (match) {
-if (cueStart !== null && cueText.length > 0) {
-    try { targetTrack.addCue(new VTTCue(cueStart, cueEnd, cueText.join('\n'))); } catch(e){}
-}
-cueStart = parseInt(match[1])*3600 + parseInt(match[2])*60 + parseInt(match[3]) + parseInt(match[4])/1000;
-cueEnd = parseInt(match[5])*3600 + parseInt(match[6])*60 + parseInt(match[7]) + parseInt(match[8])/1000;
-cueText = [];
-} else if (line.trim() !== '' && !line.trim().startsWith('WEBVTT') && !/^\d+$/.test(line.trim())) {
-if (cueStart !== null) cueText.push(line.trim());
-}
-});
-if (cueStart !== null && cueText.length > 0) {
-try { targetTrack.addCue(new VTTCue(cueStart, cueEnd, cueText.join('\n'))); } catch(e){}
-}
-
-subState.hasSub = true;
-subState.track = targetTrack;
-subState.track.mode = 'hidden';
-updateSubStyle();
-d.querySelector('#pk_sub_toggle').checked = true;
-d.querySelector('#pk_sub_name').textContent = file.name;
-updateSubStyle();
+subState.rawCues = parseSubtitleCues(vttText);
+subState.name = file.name;
+subState.manualOffset = 0;
+subState.autoOffset = 0;
+subState.autoOffsetDone = false;
+mountSubtitleCues(true);
+maybeAutoCalibrateSubtitleOffset();
 };
 reader.readAsArrayBuffer(file);
 };
@@ -53632,58 +53763,13 @@ vttText = convertAssToVtt(text);
 vttText = convertSrtToVtt(text);
 }
 
-const blob = new Blob([vttText], { type: 'text/vtt' });
-if (subState.blobUrl) URL.revokeObjectURL(subState.blobUrl);
-subState.blobUrl = URL.createObjectURL(blob);
-
-const targetTrack = createFreshSubtitleTrack();
-
-targetTrack.oncuechange = () => {
-const cues = targetTrack.activeCues;
-const txtEl = d.querySelector('#pk_sub_text');
-if (cues && cues.length > 0 && txtEl) {
-    const text = cues[cues.length - 1].text;
-    txtEl.innerHTML = text.replace(/<[^>]+>/g, '').replace(/\n/g, '<br>');
-    txtEl.style.display = 'block';
-} else if (txtEl) {
-    txtEl.style.display = 'none';
-}
-};
-
-const vttLines = vttText.split('\n');
-let cueStart = null, cueEnd = null, cueText = [];
-const timeReg = /(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[.,](\d{3})/;
-
-while (targetTrack.cues && targetTrack.cues.length > 0) targetTrack.removeCue(targetTrack.cues[0]);
-
-vttLines.forEach(line => {
-const match = line.match(timeReg);
-if (match) {
-    if (cueStart !== null && cueText.length > 0) {
-        try { targetTrack.addCue(new VTTCue(cueStart, cueEnd, cueText.join('\n'))); } catch(e){}
-    }
-    cueStart = parseInt(match[1])*3600 + parseInt(match[2])*60 + parseInt(match[3]) + parseInt(match[4])/1000;
-    cueEnd = parseInt(match[5])*3600 + parseInt(match[6])*60 + parseInt(match[7]) + parseInt(match[8])/1000;
-    cueText = [];
-} else if (line.trim() !== '' && !line.trim().startsWith('WEBVTT') && !/^\d+$/.test(line.trim())) {
-    if (cueStart !== null) cueText.push(line.trim());
-}
-});
-if (cueStart !== null && cueText.length > 0) {
-try { targetTrack.addCue(new VTTCue(cueStart, cueEnd, cueText.join('\n'))); } catch(e){}
-}
-
-subState.hasSub = true;
-subState.track = targetTrack;
-subState.track.mode = 'hidden';
-updateSubStyle();
-
-const toggle = d.querySelector('#pk_sub_toggle');
-if(toggle) toggle.checked = true;
-const nameLabel = d.querySelector('#pk_sub_name');
-if(nameLabel) nameLabel.textContent = targetSub.name;
-
-updateSubStyle();
+subState.rawCues = parseSubtitleCues(vttText);
+subState.name = targetSub.name;
+subState.manualOffset = 0;
+subState.autoOffset = 0;
+subState.autoOffsetDone = false;
+mountSubtitleCues(true);
+maybeAutoCalibrateSubtitleOffset();
 
 } catch (e) {
 console.warn("[AutoSub] Load failed", e);
@@ -53949,64 +54035,22 @@ return videoDur > 0 && c.durationSec > 0 && Math.abs(c.durationSec - videoDur) /
 
 const mountSubtitleText = (text, displayName, ext = 'srt') => {
 const vttText = (ext === 'ass' || ext === 'ssa') ? convertAssToVtt(text) : convertSrtToVtt(text);
-const vttLines = vttText.split('\n');
-const timeReg = /(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[.,](\d{3})/;
-const cues = [];
-let cueStart = null, cueEnd = null, cueText = [];
-
-const flush = () => {
-if (cueStart !== null && cueText.length > 0 && cueEnd > cueStart) cues.push([cueStart, cueEnd, cueText.join('\n')]);
-cueText = [];
-};
-
-vttLines.forEach(line => {
-const match = line.match(timeReg);
-if (match) {
-flush();
-cueStart = parseInt(match[1])*3600 + parseInt(match[2])*60 + parseInt(match[3]) + parseInt(match[4])/1000;
-cueEnd = parseInt(match[5])*3600 + parseInt(match[6])*60 + parseInt(match[7]) + parseInt(match[8])/1000;
-} else {
-// 远程字幕带 <font> 之类的标签，去掉标签后为空的行一并丢弃
-const clean = line.trim().replace(/<[^>]+>/g, '').trim();
-if (clean && cueStart !== null && !clean.startsWith('WEBVTT') && !/^\d+$/.test(clean)) cueText.push(clean);
-}
-});
-flush();
-
+const cues = parseSubtitleCues(vttText);
 if (cues.length === 0) return 0;
 
-const targetTrack = createFreshSubtitleTrack();
-cues.forEach(([start, end, cueTextValue]) => {
-try { targetTrack.addCue(new VTTCue(start, end, cueTextValue)); } catch(e){}
-});
-if (!targetTrack.cues || targetTrack.cues.length === 0) {
-try { targetTrack.mode = 'disabled'; } catch(e){}
+subState.rawCues = cues;
+subState.name = displayName;
+subState.manualOffset = 0;
+subState.autoOffset = 0;
+subState.autoOffsetDone = false;
+const targetTrack = mountSubtitleCues(true);
+if (!targetTrack || !targetTrack.cues || targetTrack.cues.length === 0) {
+if (targetTrack) {
+try { targetTrack.mode = 'disabled'; } catch (e) {}
+}
 return 0;
 }
-
-targetTrack.oncuechange = () => {
-const active = targetTrack.activeCues;
-const txtEl = d.querySelector('#pk_sub_text');
-if (active && active.length > 0 && txtEl) {
-txtEl.textContent = active[active.length - 1].text;
-txtEl.style.display = 'block';
-} else if (txtEl) {
-txtEl.style.display = 'none';
-}
-};
-subState.hasSub = true;
-subState.track = targetTrack;
-subState.track.mode = 'hidden';
-subState.offset = 0;
-updateSubStyle();
-
-const toggle = d.querySelector('#pk_sub_toggle');
-if (toggle) toggle.checked = true;
-const nameLabel = d.querySelector('#pk_sub_name');
-if (nameLabel) nameLabel.textContent = displayName;
-const timeVal = d.querySelector('#pk_sub_time_val');
-if (timeVal) timeVal.textContent = `0.0 ${L.unit_sec}`;
-updateSubStyle();
+maybeAutoCalibrateSubtitleOffset();
 return targetTrack.cues.length;
 };
 
@@ -54026,13 +54070,23 @@ const text = await fetchOnlineSubText(cand.url, cand.ext);
 return text ? { text, ext: cand.ext, name: cand.name } : null;
 };
 
-const showPlayerNotice = (text, ms = 3000) => {
+const showPlayerNotice = (text, ms = 3000, onClick = null) => {
 const target = d.querySelector('#pk_p_box');
 if (!target) return;
 const toast = document.createElement('div');
 toast.className = 'pk-player-notice';
 toast.style.cssText = "position:absolute;top:80px;right:20px;background:rgba(0,0,0,0.6);color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;pointer-events:none;animation:pkFadeIn 0.5s;z-index:90;";
 toast.textContent = text;
+if (typeof onClick === 'function') {
+toast.style.pointerEvents = 'auto';
+toast.style.cursor = 'pointer';
+toast.style.textDecoration = 'underline';
+toast.onclick = (e) => {
+e.stopPropagation();
+if (toast.parentNode) toast.remove();
+onClick();
+};
+}
 target.appendChild(toast);
 setTimeout(() => { if (toast.parentNode) toast.remove(); }, ms);
 };
@@ -54362,58 +54416,14 @@ if (subExt === 'ass' || subExt === 'ssa') {
     vttText = convertSrtToVtt(text);
 }
 
-const blob = new Blob([vttText], { type: 'text/vtt' });
-if (subState.blobUrl) URL.revokeObjectURL(subState.blobUrl);
-subState.blobUrl = URL.createObjectURL(blob);
+subState.rawCues = parseSubtitleCues(vttText);
+subState.name = subItem.name;
+subState.manualOffset = 0;
+subState.autoOffset = 0;
+subState.autoOffsetDone = false;
+mountSubtitleCues(true);
+maybeAutoCalibrateSubtitleOffset();
 
-const targetTrack = createFreshSubtitleTrack();
-
-targetTrack.oncuechange = () => {
-    const cues = targetTrack.activeCues;
-    const txtEl = d.querySelector('#pk_sub_text');
-    if (cues && cues.length > 0 && txtEl) {
-        const text = cues[cues.length - 1].text;
-        txtEl.innerHTML = text.replace(/<[^>]+>/g, '').replace(/\n/g, '<br>');
-        txtEl.style.display = 'block';
-    } else if (txtEl) {
-        txtEl.style.display = 'none';
-    }
-};
-
-const vttLines = vttText.split('\n');
-let cueStart = null, cueEnd = null, cueText = [];
-const timeReg = /(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[.,](\d{3})/;
-
-while (targetTrack.cues && targetTrack.cues.length > 0) targetTrack.removeCue(targetTrack.cues[0]);
-
-vttLines.forEach(line => {
-    const match = line.match(timeReg);
-    if (match) {
-        if (cueStart !== null && cueText.length > 0) {
-            try { targetTrack.addCue(new VTTCue(cueStart, cueEnd, cueText.join('\n'))); } catch(e){}
-        }
-        cueStart = parseInt(match[1])*3600 + parseInt(match[2])*60 + parseInt(match[3]) + parseInt(match[4])/1000;
-        cueEnd = parseInt(match[5])*3600 + parseInt(match[6])*60 + parseInt(match[7]) + parseInt(match[8])/1000;
-        cueText = [];
-    } else if (line.trim() !== '' && !line.trim().startsWith('WEBVTT') && !/^\d+$/.test(line.trim())) {
-        if (cueStart !== null) cueText.push(line.trim());
-    }
-});
-if (cueStart !== null && cueText.length > 0) {
-    try { targetTrack.addCue(new VTTCue(cueStart, cueEnd, cueText.join('\n'))); } catch(e){}
-}
-
-subState.hasSub = true;
-subState.track = targetTrack;
-subState.track.mode = 'hidden';
-updateSubStyle();
-
-const toggle = d.querySelector('#pk_sub_toggle');
-if(toggle) toggle.checked = true;
-const nameLabel = d.querySelector('#pk_sub_name');
-if(nameLabel) nameLabel.textContent = subItem.name;
-
-updateSubStyle();
 toast.innerHTML = `✅ ${L.msg_auto_sub_load.replace('{n}', subItem.name)}`;
 setTimeout(() => toast.remove(), 3000);
 
@@ -54641,18 +54651,10 @@ subState.bgOpacity = parseInt(e.target.value) / 100;
 updateSubStyle();
 };
 
-const timeVal = d.querySelector('#pk_sub_time_val');
 const adjustOffset = (delta) => {
-subState.offset += delta;
-timeVal.textContent = subState.offset.toFixed(1) + " " + L.unit_sec;
-
-if (subState.track && subState.track.cues) {
-const cues = Array.from(subState.track.cues);
-cues.forEach(cue => {
-cue.startTime += delta;
-cue.endTime += delta;
-});
-}
+subState.manualOffset += delta;
+// 重挂式更新：暂停状态下也立即生效，面板显示合成偏移
+mountSubtitleCues();
 };
 d.querySelector('#pk_sub_time_dec').onclick = (e) => { e.stopPropagation(); adjustOffset(-0.5); };
 d.querySelector('#pk_sub_time_inc').onclick = (e) => { e.stopPropagation(); adjustOffset(0.5); };
@@ -54896,8 +54898,9 @@ makeEditable(d.querySelector('#pk_sub_size_val'), 'int', (val) => {
 subState.size = val; updateSubStyle();
 });
 makeEditable(d.querySelector('#pk_sub_time_val'), 'offset', (val) => {
-const delta = val - subState.offset;
-adjustOffset(delta);
+// 双击输入的是合成偏移（autoOffset + manualOffset），换算回手动部分
+subState.manualOffset = val - (Number(subState.autoOffset) || 0);
+mountSubtitleCues();
 });
 makeEditable(d.querySelector('#pk_op_val'), 'int', (val) => {
 valOp = Math.min(3600, val); gmSet('pk_skip_intro', valOp);
@@ -63211,6 +63214,157 @@ setLoad(false);
 }
 };
 };
+
+// 文件夹铺开：仅普通目录视图（非回收站/分享/收藏/最近/历史/离线/上传/透视/查重/分析）可用
+function isNormalManagerDirView() {
+const vc = captureManagerViewContext();
+return !vc.trashMode && !vc.shareMode && !vc.shareParseMode && !vc.linkBookmarkMode &&
+!vc.starredMode && !vc.recentMode && !vc.historyMode && !vc.offlineMode &&
+!vc.uploadMode && !vc.isFlattened && !vc.dupMode && !vc.analyzeMode &&
+isRealHomeFolderId(String((S.path && S.path.length && S.path[S.path.length - 1] && S.path[S.path.length - 1].id) || 'root'));
+}
+
+// 将文件夹内所有层级的文件移动到其父目录（铺平），源文件夹清空后连同空子文件夹移入回收站
+async function flattenFolder() {
+ensureItemMap();
+// 桌面选中 / 移动端长按上下文两种来源都要覆盖
+let targetIds = getOperationTargetIds();
+if (targetIds.length === 0) targetIds = getContextMenuTargetIds();
+if (targetIds.length !== 1) {
+showToast('文件夹铺开一次只能操作一个文件夹', 'warning');
+return;
+}
+const folderItem = S.itemMap.get(targetIds[0]);
+if (!folderItem || folderItem.kind !== 'drive#folder' || isSystemItem(folderItem)) return;
+
+const startViewContext = captureManagerViewContext();
+const startModeSnapshot = getVirtualResultModeSnapshot();
+const startPathId = String((S.path && S.path.length ? S.path[S.path.length - 1].id : '') || 'root');
+const startPathDepth = Array.isArray(S.path) ? S.path.length : 0;
+const parentPid = startPathId === 'root' ? 'root' : startPathId;
+const parentName = (S.path && S.path.length && S.path[S.path.length - 1].name) || '';
+const parentDisplayName = parentName || (startPathId === 'root' ? '根目录' : startPathId);
+
+if (isPathBusy(folderItem.id)) {
+showAlert(L.msg_op_blocked_moving);
+return;
+}
+
+// 递归扫描收集全部文件；失败 / 中断则不做任何移动
+const scanController = new AbortController();
+const signal = scanController.signal;
+const scannedFiles = [];
+const subFolderIds = new Set();
+let scanBroken = false;
+const scanBar = FloatBarManager.create(`正在扫描『${folderItem.name}』…`);
+try {
+const stats = await coreRecursiveEngine([{ id: folderItem.id, name: folderItem.name, depth: 0, retryCount: 0 }], {
+signal,
+preferFresh: true,
+maxRetries: 20,
+onFile: (file) => scannedFiles.push(file),
+onFolder: (folder) => { if (folder && folder.id && folder.id !== folderItem.id) subFolderIds.add(folder.id); },
+onProgress: (st) => scanBar.update(`正在扫描『${folderItem.name}』… ${st.files || 0} 个文件`)
+});
+if (stats && stats.failedFolders > 0) scanBroken = true;
+} catch (e) {
+scanBroken = true;
+} finally {
+scanBar.destroy();
+}
+if (signal.aborted) return;
+if (scanBroken) {
+showToast(`扫描『${folderItem.name}』失败，已取消铺开`, 'error');
+return;
+}
+if (!isManagerViewContextCurrent(startViewContext)) return;
+
+// 文件夹内没有文件（只有空子文件夹 / 纯空文件夹）→ 确认后整棵移入回收站
+if (scannedFiles.length === 0) {
+const emptyMsg = subFolderIds.size > 0
+? `『${folderItem.name}』内没有文件，是否将其及 ${subFolderIds.size} 个空子文件夹移入回收站？`
+: `『${folderItem.name}』是空文件夹，是否移入回收站？`;
+if (!await showConfirm(emptyMsg)) return;
+await executeBatchDelete([folderItem.id], {
+silent: true,
+forceRefresh: false,
+hardDelete: false,
+explicitItems: [folderItem],
+originPathId: startPathId,
+originPathDepth: startPathDepth,
+originRecentMode: false,
+originStarredMode: false,
+originModeSnapshot: startModeSnapshot,
+originViewContext: startViewContext
+});
+return;
+}
+
+// 重名预检：上级目录已有条目 + 扫描集内部互相同名（保留首个）
+let parentEntries = [];
+try {
+parentEntries = await apiList(parentPid === 'root' ? '' : parentPid, 1000, null, null, false, false) || [];
+} catch (e) {
+showToast('读取上级目录失败，已取消铺开', 'error');
+return;
+}
+if (!isManagerViewContextCurrent(startViewContext)) return;
+const occupiedNames = new Set(parentEntries.map(f => String(f.name || '')));
+const seenNames = new Set();
+const toMove = [];
+const skipped = [];
+scannedFiles.forEach(file => {
+const nm = String(file.name || '');
+if (occupiedNames.has(nm) || seenNames.has(nm)) {
+skipped.push(file);
+return;
+}
+seenNames.add(nm);
+toMove.push(file);
+});
+if (toMove.length === 0) {
+showToast(`『${folderItem.name}』内的文件都与上级目录重名，未移动任何文件`, 'warning');
+return;
+}
+
+const confirmMsg = `将 ${toMove.length} 个文件从『${folderItem.name}』及其 ${subFolderIds.size} 个子文件夹移动到上级目录『${parentDisplayName}』。完成后若『${folderItem.name}』内已无文件，将连同空子文件夹移入回收站。上级目录已有同名文件将被跳过。`;
+if (!await showConfirm(confirmMsg)) return;
+
+await executeFileTransfer(toMove, 'move', folderItem.id, parentPid, parentDisplayName);
+
+// 复扫源文件夹：仅当已无任何文件时才整棵移入回收站；有残留则保留
+let remainingFiles = 0;
+try {
+await coreRecursiveEngine([{ id: folderItem.id, name: folderItem.name, depth: 0, retryCount: 0 }], {
+preferFresh: true,
+maxRetries: 20,
+onFile: () => { remainingFiles++; }
+});
+} catch (e) {
+remainingFiles = -1;
+}
+if (remainingFiles === 0) {
+await executeBatchDelete([folderItem.id], {
+silent: true,
+forceRefresh: false,
+hardDelete: false,
+explicitItems: [folderItem],
+originPathId: startPathId,
+originPathDepth: startPathDepth,
+originRecentMode: false,
+originStarredMode: false,
+originModeSnapshot: startModeSnapshot,
+originViewContext: startViewContext
+});
+}
+
+if (skipped.length > 0 || remainingFiles > 0) {
+const bits = [];
+if (skipped.length > 0) bits.push(`跳过重名 ${skipped.length} 个（${skipped.slice(0, 3).map(f => f.name).join('、')}）`);
+if (remainingFiles > 0) bits.push(`${remainingFiles} 个文件仍在原文件夹内`);
+showToast(`文件夹铺开完成：${bits.join('；')}`, 'warning');
+}
+}
 
 UI.btnPrune.onclick = async () => {
 isGUISensitive = true;
@@ -79511,6 +79665,7 @@ processBlacklistAction(action);
 ctx.querySelector('#ctx-copy').onclick = () => { ctx.style.display = 'none'; dispatchMobileContextButton(UI.btnCopy); };
 ctx.querySelector('#ctx-cut').onclick = () => { ctx.style.display = 'none'; dispatchMobileContextButton(UI.btnCut); };
 ctx.querySelector('#ctx-prune').onclick = () => { ctx.style.display = 'none'; dispatchMobileContextButton(UI.btnPrune); };
+ctx.querySelector('#ctx-flatten').onclick = () => { ctx.style.display = 'none'; flattenFolder(); };
 ctx.querySelector('#ctx-rename').onclick = () => {
 const targetCount = getContextMenuTargetIds().length;
 ctx.style.display = 'none';
