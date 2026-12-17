@@ -8,7 +8,7 @@
 // @name:id            PikPak Enhancement Master
 // @name:ms            PikPak Enhancement Master
 // @namespace          https://github.com/digbug82/
-// @version            5.4.1
+// @version            5.4.2
 // @author             digbug82
 // @license            AGPL-3.0-or-later
 // @description        PikPak 网盘增强：集成 Aria2/Gopeed/ABDM/IDM 下载、下载加速、下载过滤、分享链接解析、文件/文件夹查重、批量重命名、资源清理、批量解压、PotPlayer 直达、M3U 导出、排序与搜索增强、TXT 磁链提取、云归档、数据迁移、目录树导出、以图搜图、视音频播放增强等。
@@ -63268,13 +63268,15 @@ showAlert(L.msg_op_blocked_moving);
 return;
 }
 
-// 递归扫描收集全部文件；失败 / 中断则不做任何移动
+// 递归扫描收集全部文件；失败 / 中断 / 超时则不做任何移动
 const scanController = new AbortController();
 const signal = scanController.signal;
 const scannedFiles = [];
 const subFolderIds = new Set();
 let scanBroken = false;
 const scanBar = FloatBarManager.create(`正在扫描『${folderItem.name}』…`);
+// 硬超时：引擎的 GLOBAL_INDEX_STALE_RESULT 重试无次数上限，必须能从外部打断
+const scanDeadline = setTimeout(() => scanController.abort(), 120000);
 try {
 const stats = await coreRecursiveEngine([{ id: folderItem.id, name: folderItem.name, depth: 0, retryCount: 0 }], {
 signal,
@@ -63288,9 +63290,13 @@ if (stats && stats.failedFolders > 0) scanBroken = true;
 } catch (e) {
 scanBroken = true;
 } finally {
+clearTimeout(scanDeadline);
 scanBar.destroy();
 }
-if (signal.aborted) return;
+if (signal.aborted) {
+showToast(`扫描『${folderItem.name}』超时，已取消铺开`, 'warning');
+return;
+}
 if (scanBroken) {
 showToast(`扫描『${folderItem.name}』失败，已取消铺开`, 'error');
 return;
@@ -63350,15 +63356,30 @@ if (!await showConfirm(confirmMsg)) return;
 
 await executeFileTransfer(toMove, 'move', folderItem.id, parentPid, parentDisplayName);
 
-// 复扫源文件夹：仅当已无任何文件时才整棵移入回收站；有残留则保留
+// 复扫源文件夹：仅当已无任何文件时才整棵移入回收站；有残留则保留。
+// 先等移动后的目录校验（scheduleRealFolderRevalidation / markDirty）结算，再强刷，
+// 避免复扫与索引 revision bump 相撞陷入 GLOBAL_INDEX_STALE_RESULT 无限重试
+await sleep(1500);
+const rescanController = new AbortController();
+const rescanDeadline = setTimeout(() => rescanController.abort(), 60000);
+const rescanBar = FloatBarManager.create(`正在检查『${folderItem.name}』残留文件…`);
 let remainingFiles = 0;
 try {
 await coreRecursiveEngine([{ id: folderItem.id, name: folderItem.name, depth: 0, retryCount: 0 }], {
+signal: rescanController.signal,
 preferFresh: true,
 maxRetries: 20,
 onFile: () => { remainingFiles++; }
 });
 } catch (e) {
+remainingFiles = -1;
+} finally {
+clearTimeout(rescanDeadline);
+rescanBar.destroy();
+}
+// 超时 / 复扫失败一律按「有残留」处理：保留源文件夹，不移动回收站
+if (rescanController.signal.aborted) {
+showToast(`检查『${folderItem.name}』残留超时，已保留该文件夹`, 'warning');
 remainingFiles = -1;
 }
 if (remainingFiles === 0) {
